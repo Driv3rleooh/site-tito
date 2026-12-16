@@ -66,10 +66,10 @@ function Index() {
         <div className="hero-vignette" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex min-h-[min(900px,calc(100svh-76px))] w-full max-w-[1440px] items-center px-5 pb-24 pt-28 md:px-10 md:pb-32">
           <div className="max-w-[850px]">
-            <p className="eyebrow eyebrow-green"><span className="eyebrow-line" /> TECNOLOGIA <b>•</b> EXTRUSÃO <b>•</b> GRANULAÇÃO</p>
-            <h1 className="hero-title mt-7">Transformamos plástico em <em>matéria-prima</em> para novos negócios.</h1>
+            <p className="eyebrow eyebrow-green"><span className="eyebrow-line" /> SEJA BEM-VINDO À JCG GROUP POLÍMEROS</p>
+            <h1 className="hero-title mt-7">A matéria-prima certa para acompanhar a sua <em>produção.</em></h1>
             <p className="mt-7 max-w-[650px] text-base leading-8 text-white/65 md:text-xl md:leading-9">
-              Especialistas no processamento e fornecimento de polímeros granulados, com soluções para diferentes necessidades da indústria.
+              Na JCG Group Polímeros, você encontra atendimento próximo e materiais granulados para diferentes aplicações industriais. Conte com nossa equipe para entender sua necessidade e ajudar a encontrar a melhor opção.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Button asChild variant="granule" size="lg" className="min-h-14 px-7 text-xs tracking-[.12em]">
@@ -80,7 +80,7 @@ function Index() {
               </Button>
             </div>
           </div>
-          <div className="hero-index hidden xl:block"><span>MT / POLÍMEROS</span><span>TRANSFORMAÇÃO DE MATERIAIS</span><span>BRASIL · {site.name.toUpperCase()}</span></div>
+          <div className="hero-index hidden xl:block"><span>JCG / POLÍMEROS</span><span>TRANSFORMAÇÃO DE MATERIAIS</span><span>BRASIL · {site.name.toUpperCase()}</span></div>
         </div>
         <a href="#empresa" className="hero-scroll"><span className="hero-scroll-line" /> EXPLORE NOSSA ESTRUTURA</a>
         <div className="hero-bottom-rule"><span>01 / 05</span><span>MATÉRIA-PRIMA PARA A INDÚSTRIA</span></div>
@@ -104,7 +104,7 @@ function Index() {
           </div>
           <div className="industrial-image-frame">
             <img src="/images/hero-granulados.jpg" alt="Detalhe de materiais granulados em ambiente industrial" loading="lazy" />
-            <div className="image-frame-caption"><span>MT / PROCESS</span><span>POLYMER TRANSFORMATION</span></div>
+            <div className="image-frame-caption"><span>JCG / PROCESS</span><span>POLYMER TRANSFORMATION</span></div>
             <div className="image-frame-stamp"><Factory /><span>PROCESSO<br />INDUSTRIAL</span></div>
           </div>
         </div>
