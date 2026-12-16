@@ -170,3 +170,9 @@ h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: -.035em; text-wr
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+.form-label { display:block; color:rgba(255,255,255,.72); font-size:12px; letter-spacing:.04em; }
+.form-input { display:block; width:100%; margin-top:10px; min-height:48px; border:1px solid rgba(255,255,255,.2); border-radius:0; background:#0b1012; color:#f3f5f4; padding:12px 14px; font-size:14px; outline:none; }
+.form-input:focus { border-color:#a6d66b; box-shadow:0 0 0 1px #a6d66b; }
+.form-input::placeholder { color:rgba(255,255,255,.32); }
+.form-input option { background:#111619; color:#f3f5f4; }
