@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 
 import { navItems, site, whatsappLink } from "@/lib/site";
@@ -21,11 +20,7 @@ export function SiteFooter() {
           <ul className="mt-5 space-y-3 text-sm text-white/65">
             {navItems.map((item) => (
               <li key={item.label}>
-                {item.to.startsWith("/") && !item.to.includes("#") ? (
-                  <Link to={item.to} className="hover:text-granule">{item.label}</Link>
-                ) : (
-                  <a href={item.to} className="hover:text-granule">{item.label}</a>
-                )}
+                <a href={item.to} className="hover:text-granule">{item.label}</a>
               </li>
             ))}
           </ul>
