@@ -9,9 +9,9 @@ import { site, whatsappLink } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MT Polímeros | Transformação e granulação de plásticos" },
+      { title: "JCG Group Polímeros | Transformação e granulação de plásticos" },
       { name: "description", content: "Processamento, extrusão e fornecimento de materiais plásticos granulados. Consulte disponibilidade e solicite uma cotação por quilo." },
-      { property: "og:title", content: "MT Polímeros | Transformação de polímeros" },
+      { property: "og:title", content: "JCG Group Polímeros | Transformação de polímeros" },
       { property: "og:description", content: "Tecnologia, extrusão e granulação de materiais plásticos para diferentes aplicações industriais." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
