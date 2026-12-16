@@ -25,10 +25,10 @@ function Produtos() {
           <p className="mt-7 max-w-2xl text-base leading-8 text-white/60">Explore as categorias e consulte nossa equipe sobre disponibilidade, características e valor por quilo.</p>
         </div>
       </section>
-      <section className="bg-[#111619]">
+      <section className="bg-[#0a174e]">
         <div className="mx-auto grid max-w-[1440px] gap-px px-5 py-16 md:grid-cols-2 md:px-10">
           {materials.map((material, index) => (
-            <article key={material.slug} className="flex min-h-[330px] flex-col border border-white/10 bg-[#151b1e] p-7 md:p-10">
+            <article key={material.slug} className="flex min-h-[330px] flex-col border border-white/10 bg-[#0e205f] p-7 md:p-10">
               <span className="label-mono text-granule">0{index+1} / POLÍMERO</span>
               <h2 className="mt-7 font-display text-5xl font-semibold tracking-tight text-white">{material.name}</h2>
               <p className="mt-2 text-sm text-white/55">{material.fullName}</p>
