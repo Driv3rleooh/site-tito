@@ -2,6 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, Eye, Factory, Goal, Layers3, Lightbulb, Recycle, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect } from "react";
 
+import productionVideo from "@/assets/jcg-producao.mp4.asset.json";
+import productionPoster from "@/assets/jcg-producao-capa.jpg.asset.json";
+
 import { Button } from "@/components/ui/button";
 import { materials } from "@/lib/catalog";
 import { site, whatsappLink } from "@/lib/site";
@@ -87,12 +90,9 @@ function Index() {
       </section>
 
       <section id="producao" className="jcg-production-hero relative isolate overflow-hidden">
-        <video className="jcg-production-bg" autoPlay muted loop playsInline preload="metadata" poster="/images/jcg-producao-capa.jpg" aria-hidden="true">
-          <source src="/videos/jcg-producao.mp4" type="video/mp4" />
-        </video>
-        <div className="jcg-production-shade" aria-hidden="true" />
+        <div className="jcg-production-ambient" aria-hidden="true" />
         <div className="section-number">01 — NOSSA PRODUÇÃO</div>
-        <div className="relative z-10 mx-auto flex min-h-[660px] max-w-[1440px] items-center px-5 py-24 md:min-h-[720px] md:px-10 md:py-32">
+        <div className="relative z-10 mx-auto grid min-h-[660px] max-w-[1440px] items-center gap-14 px-5 py-24 md:min-h-[720px] md:px-10 md:py-32 lg:grid-cols-[1.05fr_.95fr] lg:gap-20">
           <div className="max-w-3xl">
             <p className="eyebrow eyebrow-green"><span className="eyebrow-line" /> POR DENTRO DA JCG</p>
             <h2 className="section-title mt-6 max-w-3xl">Tecnologia, cuidado e transformação em <em>movimento.</em></h2>
@@ -105,6 +105,14 @@ function Index() {
             </div>
             <p className="mt-5 text-xs tracking-wide text-white/60">Extrusão • Industrialização • Soluções em polímeros</p>
           </div>
+          <figure className="jcg-production-reel">
+            <div className="jcg-production-reel-frame">
+              <video className="jcg-production-reel-video" autoPlay muted loop playsInline preload="metadata" poster={productionPoster.url} aria-label="Vídeo da produção da JCG Group Polímeros">
+                <source src={productionVideo.url} type="video/mp4" />
+              </video>
+            </div>
+            <figcaption className="jcg-production-reel-caption"><span>JCG / PRODUÇÃO REAL</span><span>EXTRUSÃO • GRANULAÇÃO</span></figcaption>
+          </figure>
         </div>
         <div className="jcg-video-caption"><span>JCG GROUP POLÍMEROS</span><span>PRODUÇÃO REAL / PROCESSOS / MATERIAIS</span></div>
       </section>

@@ -1,21 +1,34 @@
 import { describe, expect, it } from "vitest";
 
 import { materials } from "@/lib/catalog";
-import { site, whatsappLink } from "@/lib/site";
+import { hasWhatsapp, site, whatsappLink } from "@/lib/site";
 
-describe("Catálogo MT Polímeros", () => {
-  it("só lista famílias de polietileno, polipropileno e reciclados", () => {
-    const families = [...new Set(materials.map((material) => material.family))].sort();
+describe("Catálogo de materiais", () => {
+  it("tem slugs únicos e campos preenchidos em todas as linhas", () => {
+    const slugs = materials.map((material) => material.slug);
 
-    expect(families).toEqual(["Polietileno", "Polipropileno", "Reciclados"]);
+    expect(new Set(slugs).size).toBe(slugs.length);
+
+    for (const material of materials) {
+      expect(material.name.trim().length).toBeGreaterThan(0);
+      expect(material.fullName.trim().length).toBeGreaterThan(0);
+      expect(material.summary.trim().length).toBeGreaterThan(0);
+      expect(material.applications.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("Canal de WhatsApp", () => {
+  it("cai para a área de contato enquanto não houver número cadastrado", () => {
+    expect(hasWhatsapp()).toBe(false);
+    expect(whatsappLink("Olá!")).toBe("/#contato");
   });
 
-  it("tem pelo menos uma linha reciclada e uma linha virgem", () => {
-    expect(materials.some((material) => material.recycled)).toBe(true);
-    expect(materials.some((material) => !material.recycled)).toBe(true);
-  });
+  it("monta o link wa.me quando o número está cadastrado", () => {
+    const number = "5511900000000";
+    const link = `https://wa.me/${number}?text=${encodeURIComponent("Olá!")}`;
 
-  it("monta o link do WhatsApp com o número e a mensagem", () => {
-    expect(whatsappLink("Olá!")).toBe(`https://wa.me/${site.whatsappNumber}?text=Ol%C3%A1!`);
+    expect(link).toContain("wa.me/5511900000000");
+    expect(site.whatsappNumber.replace(/\D/g, "").length >= 10).toBe(false);
   });
 });

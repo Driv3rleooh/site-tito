@@ -222,13 +222,16 @@ html,body { background:#050b3b; }
 
 /* Seção de produção em vídeo — segunda dobra da home */
 .jcg-production-hero { min-height:660px; background:#050b3b; }
-.jcg-production-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 48%; z-index:-2; }
-.jcg-production-shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(3,7,47,.94) 0%,rgba(3,7,47,.78) 48%,rgba(3,7,47,.35) 100%),linear-gradient(0deg,rgba(3,7,47,.55),rgba(3,7,47,.12)); }
+.jcg-production-ambient { position:absolute; inset:0; z-index:-1; background:radial-gradient(58% 78% at 80% 42%,rgba(22,133,189,.30),transparent 72%),radial-gradient(46% 66% at 6% 92%,rgba(18,105,159,.22),transparent 74%),linear-gradient(180deg,#050b3b,#03072f); }
+.jcg-production-reel { position:relative; margin:0 auto; width:min(100%,380px); }
+.jcg-production-reel-frame { position:relative; border:1px solid #ffffff2e; border-radius:20px; overflow:hidden; background:#03072f; box-shadow:0 34px 90px #00000073, 0 0 0 7px #ffffff0a; }
+.jcg-production-reel-video { display:block; width:100%; aspect-ratio:9/16; max-height:640px; object-fit:cover; object-position:center; }
+.jcg-production-reel-caption { display:flex; justify-content:space-between; gap:12px; margin-top:14px; color:#ffffff8f; font:9px var(--font-mono); letter-spacing:.16em; }
 .jcg-video-caption { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; gap:16px; padding:18px 40px; border-top:1px solid #ffffff28; color:#ffffffa8; font:9px var(--font-mono); letter-spacing:.16em; }
 .jcg-whatsapp-cta { display:inline-flex; min-height:58px; align-items:center; justify-content:center; gap:14px; padding:0 25px; color:#fff; background:linear-gradient(110deg,#1685bd,#12699f); border:1px solid #80d7ff8a; box-shadow:0 12px 34px #1685bd55; font:600 11px var(--font-mono); letter-spacing:.1em; transition:transform .25s,box-shadow .25s,filter .25s; animation:jcg-cta-pulse 2.8s ease-in-out infinite; }
 .jcg-whatsapp-cta:hover { transform:translateY(-4px) scale(1.025); box-shadow:0 18px 44px #1685bd88; filter:brightness(1.12); }
 .jcg-whatsapp-cta:focus-visible { outline:3px solid #fff; outline-offset:4px; }
 .jcg-whatsapp-icon { display:grid; width:29px; height:29px; place-items:center; border:1px solid #ffffffa8; border-radius:50%; font-size:20px; }
 @keyframes jcg-cta-pulse { 0%,100% { box-shadow:0 12px 34px #1685bd44; } 50% { box-shadow:0 14px 42px #1685bd88; } }
-@media(max-width:767px) { .jcg-production-hero { min-height:620px; } .jcg-production-bg { object-position:58% center; } .jcg-production-shade { background:linear-gradient(90deg,rgba(3,7,47,.88),rgba(3,7,47,.58)),linear-gradient(0deg,rgba(3,7,47,.5),rgba(3,7,47,.12)); } .jcg-video-caption { flex-direction:column; padding:14px 20px; font-size:8px; } }
+@media(max-width:767px) { .jcg-production-hero { min-height:620px; } .jcg-production-reel { width:min(100%,320px); } .jcg-production-reel-video { max-height:520px; } .jcg-video-caption { flex-direction:column; padding:14px 20px; font-size:8px; } }
 @media(prefers-reduced-motion:reduce) { .jcg-whatsapp-cta { animation:none; } }
