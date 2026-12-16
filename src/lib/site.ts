@@ -1,5 +1,5 @@
 export const site = {
-  name: "MT Polímeros",
+  name: "JCG Group Polímeros",
   tagline: "Tecnologia • Extrusão • Granulação",
   description:
     "Processamento, transformação e comercialização de materiais plásticos granulados para aplicações industriais.",
