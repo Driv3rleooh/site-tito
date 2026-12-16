@@ -132,7 +132,7 @@ function Index() {
           <div className="process-visual mt-20">
             <div className="process-visual-glow" />
             <div className="process-visual-copy"><span className="eyebrow eyebrow-green">CONTROLE E TRANSFORMAÇÃO</span><p>O caminho do polímero<br /><em>em uma nova forma.</em></p></div>
-            <div className="process-pellets" aria-hidden="true">{Array.from({length: 48}, (_, i) => <i key={i} style={{"--i": i} as React.CSSProperties} />)}</div>
+            <div className="process-pellets" aria-hidden="true">{Array.from({length: 48}, (_, i) => <i key={i} style={{left: `${(i * 37) % 97}%`, top: `${(i * 61) % 91}%`, transform: `rotate(${i * 17}deg)`}} />)}</div>
             <div className="process-visual-code">MATERIAL / EXTRUSÃO / GRANULAÇÃO</div>
           </div>
         </div>
