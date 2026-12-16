@@ -7,7 +7,8 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-5 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:px-10">
         <div>
-          <p className="font-display text-2xl font-bold tracking-tight text-white">{site.name}</p>
+          <img src="/images/jcg-group-logo.svg" alt="JCG Group Polímeros" className="h-20 w-20 rounded-full object-contain" />
+          <p className="mt-4 font-display text-xl font-bold tracking-tight text-white">{site.name}</p>
           <p className="label-mono mt-3 text-granule">{site.tagline}</p>
           <p className="mt-5 max-w-sm text-sm leading-7 text-white/55">{site.description}</p>
           <a href={whatsappLink()} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-granule hover:text-white">
