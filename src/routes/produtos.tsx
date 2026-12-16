@@ -8,8 +8,8 @@ import { whatsappLink } from "@/lib/site";
 export const Route = createFileRoute("/produtos")({
   head: () => ({
     meta: [
-      { title: "Materiais | MT Polímeros" },
-      { name: "description", content: "Conheça as famílias de polímeros e consulte disponibilidade e valores por quilo com a MT Polímeros." },
+      { title: "Materiais | JCG Group Polímeros" },
+      { name: "description", content: "Conheça as famílias de polímeros e consulte disponibilidade e valores por quilo com a JCG Group Polímeros." },
     ],
   }),
   component: Produtos,
