@@ -1,26 +1,33 @@
 export const site = {
   name: "MT Polímeros",
-  tagline: "Granulados plásticos",
+  tagline: "Tecnologia • Extrusão • Granulação",
   description:
-    "Fornecedor de matéria-prima plástica granulada: polietileno, polipropileno e granulados reciclados.",
-  email: "contato@mtpolimeros.com.br",
-  phone: "+55 (11) 4000-0000",
-  // Número de exemplo — troque pelo WhatsApp real da empresa.
-  whatsappNumber: "5511900000000",
-  whatsappMessage: "Olá! Gostaria de um orçamento de granulados plásticos.",
-  address: "Rua das Indústrias, 1200 — Distrito Industrial",
-  city: "São Paulo / SP",
-  hours: "Segunda a sexta, das 8h às 18h",
-  segment: "Comércio atacadista de resinas e elastômeros",
+    "Processamento, transformação e comercialização de materiais plásticos granulados para aplicações industriais.",
+  // Preencha somente com dados confirmados pela empresa.
+  whatsappNumber: "",
+  phone: "",
+  email: "",
+  address: "",
+  city: "",
+  hours: "",
+  mapsUrl: "https://maps.app.goo.gl/sHWq2suJienxmfEn9",
 } as const;
 
-export function whatsappLink(message: string = site.whatsappMessage) {
-  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function whatsappLink(message = "Olá! Gostaria de consultar a disponibilidade e solicitar um orçamento de materiais granulados.") {
+  const number = site.whatsappNumber.replace(/\D/g, "");
+  if (!number) return "/#contato";
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
+export function hasWhatsapp() {
+  return site.whatsappNumber.replace(/\D/g, "").length >= 10;
 }
 
 export const navItems = [
   { to: "/", label: "Início" },
-  { to: "/produtos", label: "Produtos" },
-  { to: "/empresa", label: "Empresa" },
+  { to: "/#empresa", label: "Empresa" },
+  { to: "/#processo", label: "Processo" },
+  { to: "/produtos", label: "Materiais" },
+  { to: "/#aplicacoes", label: "Aplicações" },
   { to: "/contato", label: "Contato" },
 ] as const;
