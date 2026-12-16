@@ -1,104 +1,74 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, MessageCircle, X } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { navItems, site, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-function GranuleMark({ className }: { className?: string }) {
-  const dots = [
-    { x: 0, y: 0 },
-    { x: 1, y: 0 },
-    { x: 2, y: 0 },
-    { x: 0, y: 1 },
-    { x: 1, y: 1 },
-    { x: 2, y: 1 },
-    { x: 0, y: 2 },
-    { x: 1, y: 2 },
-    { x: 2, y: 2 },
-  ];
-
+function BrandMark() {
   return (
-    <svg viewBox="0 0 28 28" className={className} aria-hidden="true">
-      {dots.map((dot, index) => (
-        <circle
-          key={`${dot.x}-${dot.y}`}
-          cx={4 + dot.x * 10}
-          cy={4 + dot.y * 10}
-          r={index === 4 ? 4.2 : 3.2}
-          fill={index === 4 ? "var(--granule)" : "currentColor"}
-          opacity={index === 4 ? 1 : 0.55}
-        />
-      ))}
-    </svg>
+    <span className="brand-mark" aria-hidden="true">
+      <span /><span /><span /><span /><span /><span /><span /><span /><span />
+    </span>
   );
 }
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5">
-        <Link to="/" className="flex items-center gap-2.5 text-foreground">
-          <GranuleMark className="h-7 w-7 text-primary" />
+    <header className={cn("site-header", scrolled && "site-header-scrolled")}>
+      <div className="mx-auto flex h-[76px] w-full max-w-[1440px] items-center justify-between gap-5 px-5 md:px-10">
+        <Link to="/" onClick={close} className="flex shrink-0 items-center gap-3 text-white">
+          <BrandMark />
           <span className="font-display text-lg font-bold tracking-tight">{site.name}</span>
-          <span className="label-mono hidden text-muted-foreground sm:inline">
-            {site.tagline}
-          </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Navegação principal">
           {navItems.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-              activeProps={{ className: "text-foreground" }}
-              activeOptions={{ exact: item.to === "/" }}
-            >
+            <a key={item.label} href={item.to} className="nav-link">
               {item.label}
-            </Link>
-          ))}
-          <Button asChild variant="granule" size="sm" className="ml-2">
-            <a href={whatsappLink()} target="_blank" rel="noreferrer">
-              <MessageCircle />
-              WhatsApp
             </a>
-          </Button>
+          ))}
         </nav>
+
+        <div className="hidden xl:block">
+          <Button asChild variant="granule" size="sm">
+            <a href={whatsappLink()}><MessageCircle /> Fazer orçamento <ArrowUpRight /></a>
+          </Button>
+        </div>
 
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-input text-foreground md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-white xl:hidden"
         >
-          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          {open ? <X /> : <Menu />}
         </button>
       </div>
 
-      <div className={cn("border-t border-border md:hidden", open ? "block" : "hidden")}>
-        <nav className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-3">
+      <div className={cn("mobile-menu xl:hidden", open ? "block" : "hidden")}>
+        <nav className="mx-auto flex max-w-[1440px] flex-col gap-1 px-5 py-5 md:px-10" aria-label="Navegação móvel">
           {navItems.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={() => setOpen(false)}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-              activeProps={{ className: "text-foreground" }}
-              activeOptions={{ exact: item.to === "/" }}
-            >
+            <a key={item.label} href={item.to} onClick={close} className="mobile-nav-link">
               {item.label}
-            </Link>
-          ))}
-          <Button asChild variant="granule" size="sm" className="mt-2">
-            <a href={whatsappLink()} target="_blank" rel="noreferrer">
-              <MessageCircle />
-              Falar no WhatsApp
             </a>
+          ))}
+          <Button asChild variant="granule" className="mt-3">
+            <a href={whatsappLink()} onClick={close}><MessageCircle /> Fazer orçamento</a>
           </Button>
         </nav>
       </div>
