@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Factory, Layers3, Recycle, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Eye, Factory, Goal, Layers3, Lightbulb, Recycle, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -93,10 +93,10 @@ function Index() {
             <p className="eyebrow eyebrow-green">ENGENHARIA DE MATERIAIS</p>
             <h2 className="section-title mt-6">Experiência e tecnologia em <em>transformação</em> de polímeros.</h2>
             <p className="mt-7 max-w-xl text-base leading-8 text-white/60">
-              Atuamos no processamento e na transformação de materiais plásticos por meio de processos de extrusão e granulação, fornecendo matéria-prima para empresas que buscam soluções em diferentes tipos de polímeros.
+              A JCG atua no setor industrial com processos de extrusão e serviços de industrialização. Com foco em qualidade, eficiência e inovação, desenvolve soluções produtivas sob medida para diferentes segmentos do mercado.
             </p>
             <p className="mt-5 max-w-xl text-base leading-8 text-white/60">
-              Mais do que fornecer material, queremos construir uma parceria comercial próxima, entendendo a aplicação e a necessidade de cada operação.
+              Nosso trabalho é guiado pelo compromisso com cada cliente e pela busca de soluções que contribuam para o crescimento e a eficiência de sua produção.
             </p>
             <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border-b border-granule/50 pb-2 pt-8 text-xs font-semibold tracking-[.12em] text-granule hover:text-white">
               VER REFERÊNCIA DE LOCALIZAÇÃO <ArrowUpRight className="h-4 w-4" />
@@ -106,6 +106,64 @@ function Index() {
             <img src="/images/hero-granulados.jpg" alt="Detalhe de materiais granulados em ambiente industrial" loading="lazy" />
             <div className="image-frame-caption"><span>JCG / PROCESS</span><span>POLYMER TRANSFORMATION</span></div>
             <div className="image-frame-stamp"><Factory /><span>PROCESSO<br />INDUSTRIAL</span></div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="missao-visao-valores" className="section-jcg-values relative overflow-hidden">
+        <div className="section-number">02 — NOSSA ESSÊNCIA</div>
+        <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
+          <div className="max-w-3xl">
+            <p className="eyebrow eyebrow-green">O QUE NOS MOVE</p>
+            <h2 className="section-title mt-6">Princípios que orientam cada <em>parceria.</em></h2>
+          </div>
+          <div className="jcg-values-grid mt-14">
+            <article className="jcg-value-card">
+              <Goal className="h-8 w-8 text-granule" />
+              <span className="label-mono mt-7 text-granule">NOSSA MISSÃO</span>
+              <h3>Qualidade, eficiência e compromisso.</h3>
+              <p>Oferecer soluções industriais com qualidade, eficiência e compromisso, contribuindo para o crescimento dos clientes.</p>
+            </article>
+            <article className="jcg-value-card">
+              <Eye className="h-8 w-8 text-granule" />
+              <span className="label-mono mt-7 text-granule">NOSSA VISÃO</span>
+              <h3>Ser referência no setor.</h3>
+              <p>Ser referência no mercado de extrusão e industrialização, reconhecida pela excelência e confiabilidade.</p>
+            </article>
+            <article className="jcg-value-card">
+              <Lightbulb className="h-8 w-8 text-granule" />
+              <span className="label-mono mt-7 text-granule">NOSSOS VALORES</span>
+              <h3>Atitudes que fazem a diferença.</h3>
+              <ul><li>Qualidade nos processos</li><li>Compromisso com o cliente</li><li>Ética e transparência</li><li>Inovação</li><li>Responsabilidade</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicos-industriais" className="section-jcg-services relative overflow-hidden">
+        <div className="section-number">03 — SOLUÇÕES INDUSTRIAIS</div>
+        <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
+          <div className="max-w-3xl">
+            <p className="eyebrow eyebrow-green">EXTRUSÃO E INDUSTRIALIZAÇÃO</p>
+            <h2 className="section-title mt-6">Processos que transformam <em>possibilidades em produtos.</em></h2>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-white/65">A JCG oferece soluções industriais voltadas à transformação de materiais e ao apoio das operações de seus clientes.</p>
+          </div>
+          <div className="grid gap-5 mt-14 lg:grid-cols-2">
+            <article className="jcg-service-card">
+              <div className="flex items-center justify-between gap-4"><span className="label-mono text-granule">01 / PROCESSO</span><Factory className="h-8 w-8 text-granule" /></div>
+              <h3>Extrusão</h3>
+              <p>A extrusão é um processo industrial utilizado para moldar materiais por meio da passagem em uma matriz, criando produtos com formato contínuo e qualidade.</p>
+              <h4>Benefícios do processo</h4>
+              <ul><li>Precisão nas peças</li><li>Padronização</li><li>Alta produtividade</li><li>Redução de desperdícios</li></ul>
+            </article>
+            <article className="jcg-service-card">
+              <div className="flex items-center justify-between gap-4"><span className="label-mono text-granule">02 / SERVIÇO</span><Layers3 className="h-8 w-8 text-granule" /></div>
+              <h3>Serviços de industrialização</h3>
+              <p>Transformação de matéria-prima ou produtos semiacabados fornecidos pelos clientes em produtos finais.</p>
+              <h4>Benefícios para sua operação</h4>
+              <ul><li>Redução de custos operacionais</li><li>Ganho de escala produtiva</li><li>Foco no negócio principal</li><li>Agilidade na produção</li></ul>
+            </article>
           </div>
         </div>
       </section>
