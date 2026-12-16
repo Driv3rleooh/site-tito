@@ -86,6 +86,29 @@ function Index() {
         <div className="hero-bottom-rule"><span>01 / 05</span><span>MATÉRIA-PRIMA PARA A INDÚSTRIA</span></div>
       </section>
 
+      <section id="producao" className="jcg-production-hero relative isolate overflow-hidden">
+        <video className="jcg-production-bg" autoPlay muted loop playsInline preload="metadata" poster="/images/jcg-producao-capa.jpg" aria-hidden="true">
+          <source src="/videos/jcg-producao.mp4" type="video/mp4" />
+        </video>
+        <div className="jcg-production-shade" aria-hidden="true" />
+        <div className="section-number">01 — NOSSA PRODUÇÃO</div>
+        <div className="relative z-10 mx-auto flex min-h-[660px] max-w-[1440px] items-center px-5 py-24 md:min-h-[720px] md:px-10 md:py-32">
+          <div className="max-w-3xl">
+            <p className="eyebrow eyebrow-green"><span className="eyebrow-line" /> POR DENTRO DA JCG</p>
+            <h2 className="section-title mt-6 max-w-3xl">Tecnologia, cuidado e transformação em <em>movimento.</em></h2>
+            <p className="mt-7 max-w-2xl text-base leading-8 text-white/85 md:text-lg">Conheça de perto nossa rotina industrial e descubra como a JCG Group Polímeros transforma materiais em soluções para diferentes processos produtivos.</p>
+            <div className="mt-10">
+              <a href={whatsappLink("Olá! Gostaria de conhecer melhor os serviços e a produção da JCG Group Polímeros.")} className="jcg-whatsapp-cta">
+                <span className="jcg-whatsapp-icon" aria-hidden="true">◉</span>
+                CONVERSE COM NOSSA EQUIPE <ArrowUpRight className="h-5 w-5" />
+              </a>
+            </div>
+            <p className="mt-5 text-xs tracking-wide text-white/60">Extrusão • Industrialização • Soluções em polímeros</p>
+          </div>
+        </div>
+        <div className="jcg-video-caption"><span>JCG GROUP POLÍMEROS</span><span>PRODUÇÃO REAL / PROCESSOS / MATERIAIS</span></div>
+      </section>
+
       <section id="empresa" className="section-dark relative overflow-hidden">
         <div className="section-number">01 — A EMPRESA</div>
         <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
@@ -169,23 +192,7 @@ function Index() {
       </section>
 
 
-      <section id="producao" className="section-jcg-production relative overflow-hidden">
-        <div className="section-number">04 — NOSSA PRODUÇÃO</div>
-        <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
-          <div className="relative z-10">
-            <p className="eyebrow eyebrow-green">POR DENTRO DA JCG</p>
-            <h2 className="section-title mt-6">Nossa produção em <em>movimento.</em></h2>
-            <p className="mt-6 max-w-xl text-base leading-8 text-white/65">Conheça um pouco do ambiente produtivo, dos materiais e das etapas que fazem parte do trabalho da JCG Group Polímeros.</p>
-            <a href="#contato" className="mt-8 inline-flex items-center gap-3 border-b border-granule/50 pb-2 text-xs font-semibold tracking-[.12em] text-granule hover:text-white">FALE COM NOSSA EQUIPE <ArrowUpRight /></a>
-          </div>
-          <div className="jcg-production-frame">
-            <video className="jcg-production-video" autoPlay muted loop playsInline preload="metadata" poster="/images/jcg-estoque.jpg" aria-label="Vídeo da produção da JCG, mostrando etapas de extrusão, granulado e estoque">
-              <source src="/videos/jcg-producao.mp4" type="video/mp4" />
-            </video>
-            <div className="jcg-production-overlay" aria-hidden="true"><span>JCG GROUP POLÍMEROS</span><span>PRODUÇÃO / PROCESSOS / MATERIAIS</span></div>
-          </div>
-        </div>
-      </section>
+
 
       <section id="processo" className="section-process relative overflow-hidden">
         <div className="process-backdrop" aria-hidden="true" />
