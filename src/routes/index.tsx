@@ -1,33 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  FileCheck2,
-  Layers,
-  MessageCircle,
-  Package,
-  Ruler,
-  Truck,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Factory, Layers3, Recycle, ShieldCheck, Sparkles } from "lucide-react";
+import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { materials } from "@/lib/catalog";
-import { whatsappLink } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MT Polímeros — Granulados plásticos de PE, PP e reciclados" },
-      {
-        name: "description",
-        content:
-          "Matéria-prima plástica granulada com laudo técnico e lote rastreável: PEAD, PEBD, PP homopolímero e copolímero, e granulados reciclados.",
-      },
-      { property: "og:title", content: "MT Polímeros — Granulados plásticos" },
-      {
-        property: "og:description",
-        content:
-          "Polietileno, polipropileno e granulados reciclados com ficha técnica, amostra e entrega programada.",
-      },
+      { title: "MT Polímeros | Transformação e granulação de plásticos" },
+      { name: "description", content: "Processamento, extrusão e fornecimento de materiais plásticos granulados. Consulte disponibilidade e solicite uma cotação por quilo." },
+      { property: "og:title", content: "MT Polímeros | Transformação de polímeros" },
+      { property: "og:description", content: "Tecnologia, extrusão e granulação de materiais plásticos para diferentes aplicações industriais." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -35,230 +20,230 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const stats = [
-  { value: "8", label: "linhas de material" },
-  { value: "100%", label: "dos lotes com laudo" },
-  { value: "72h", label: "para despacho" },
-  { value: "1 saca", label: "pedido mínimo" },
+const processSteps = [
+  { number: "01", title: "Seleção e preparação", text: "O material é selecionado e preparado de acordo com suas características e com a necessidade do processo." },
+  { number: "02", title: "Aquecimento e processamento", text: "O polímero passa pelo processamento térmico adequado à sua transformação." },
+  { number: "03", title: "Extrusão", text: "O material processado segue pela etapa de extrusão, formando filamentos contínuos." },
+  { number: "04", title: "Resfriamento e granulação", text: "Após o resfriamento, o material é transformado em grânulos para comercialização e uso industrial." },
 ];
 
-const steps = [
-  {
-    icon: Layers,
-    title: "Você diz a aplicação",
-    text: "Peça, processo e exigência. A gente traduz isso em família e grau de material.",
-  },
-  {
-    icon: Ruler,
-    title: "Recebe a especificação",
-    text: "Ficha técnica com índice de fluidez, densidade e faixa de processamento.",
-  },
-  {
-    icon: FileCheck2,
-    title: "Amostra e laudo",
-    text: "Amostra do lote antes do fechamento, com laudo de conformidade.",
-  },
-  {
-    icon: Truck,
-    title: "Entrega programada",
-    text: "Despacho agendado e rastreabilidade do lote até a sua linha de produção.",
-  },
-];
-
-const info = [
-  {
-    icon: Package,
-    title: "Pedido mínimo",
-    text: "A partir de 1 saca. Para volumes maiores, a gente monta um cronograma de entrega.",
-  },
-  {
-    icon: FileCheck2,
-    title: "Laudo por lote",
-    text: "Cada lote sai com laudo de conformidade e identificação para rastreabilidade.",
-  },
-  {
-    icon: Truck,
-    title: "Prazo de despacho",
-    text: "Material em estoque sai em até 72h após a confirmação do pedido.",
-  },
-  {
-    icon: Ruler,
-    title: "Mistura sob especificação",
-    text: "Cor, carga e aditivação ajustados para a sua peça, quando o grau padrão não fecha.",
-  },
+const applications = [
+  "Indústrias de transformação plástica",
+  "Fabricantes de peças e componentes",
+  "Empresas de injeção plástica",
+  "Empresas de extrusão",
+  "Fabricantes de embalagens",
+  "Indústrias de utilidades plásticas",
 ];
 
 function Index() {
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? window.scrollY / max : 0;
+        document.documentElement.style.setProperty("--page-progress", String(progress));
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   return (
-    <>
-      <section className="relative overflow-hidden bg-ink text-ink-foreground">
-        <div className="absolute inset-0">
-          <img
-            src="/images/hero-granulados.jpg"
-            alt=""
-            aria-hidden="true"
-            className="h-full w-full object-cover opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/45" />
-        </div>
-
-        <div className="relative mx-auto w-full max-w-6xl px-5 py-24 md:py-32">
-          <div className="rise max-w-2xl">
-            <p className="label-mono text-granule">Matéria-prima plástica granulada</p>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.04] sm:text-5xl md:text-6xl">
-              O grânulo certo para a sua peça sair no primeiro lote.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
-              Polietileno, polipropileno e granulados reciclados com ficha técnica, laudo por lote
-              e entrega programada para não parar a sua produção.
+    <div className="industrial-page">
+      <div className="scroll-progress" aria-hidden="true" />
+      <section className="hero-cinema" id="inicio">
+        <div className="hero-image" aria-hidden="true" />
+        <div className="hero-grain-orbit" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+        <div className="hero-vignette" aria-hidden="true" />
+        <div className="relative z-10 mx-auto flex min-h-[min(900px,calc(100svh-76px))] w-full max-w-[1440px] items-center px-5 pb-24 pt-28 md:px-10 md:pb-32">
+          <div className="max-w-[850px]">
+            <p className="eyebrow eyebrow-green"><span className="eyebrow-line" /> TECNOLOGIA <b>•</b> EXTRUSÃO <b>•</b> GRANULAÇÃO</p>
+            <h1 className="hero-title mt-7">Transformamos plástico em <em>matéria-prima</em> para novos negócios.</h1>
+            <p className="mt-7 max-w-[650px] text-base leading-8 text-white/65 md:text-xl md:leading-9">
+              Especialistas no processamento e fornecimento de polímeros granulados, com soluções para diferentes necessidades da indústria.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild variant="granule" size="lg">
-                <a href={whatsappLink()} target="_blank" rel="noreferrer">
-                  <MessageCircle />
-                  Falar no WhatsApp
-                </a>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Button asChild variant="granule" size="lg" className="min-h-14 px-7 text-xs tracking-[.12em]">
+                <a href={whatsappLink("Olá! Gostaria de solicitar um orçamento de materiais plásticos granulados.")}>SOLICITAR ORÇAMENTO <ArrowUpRight /></a>
               </Button>
-              <Button asChild variant="outlineInk" size="lg">
-                <Link to="/produtos">Ver produtos</Link>
+              <Button asChild variant="outlineInk" size="lg" className="min-h-14 px-7 text-xs tracking-[.12em]">
+                <a href="#materiais">CONHECER MATERIAIS <ArrowDown /></a>
               </Button>
             </div>
           </div>
-
-          <dl className="mt-16 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 border-t border-ink-border pt-8 sm:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="font-display text-3xl font-bold text-granule">{stat.value}</dt>
-                <dd className="mt-1 text-sm text-ink-muted">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="hero-index hidden xl:block"><span>MT / POLÍMEROS</span><span>TRANSFORMAÇÃO DE MATERIAIS</span><span>BRASIL · {site.name.toUpperCase()}</span></div>
         </div>
+        <a href="#empresa" className="hero-scroll"><span className="hero-scroll-line" /> EXPLORE NOSSA ESTRUTURA</a>
+        <div className="hero-bottom-rule"><span>01 / 05</span><span>MATÉRIA-PRIMA PARA A INDÚSTRIA</span></div>
       </section>
 
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-xl">
-              <p className="label-mono text-granule-deep">Linha de materiais</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-                Polietileno, polipropileno e reciclados
-              </h2>
-            </div>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/produtos">
-                Catálogo completo
-                <ArrowRight />
-              </Link>
-            </Button>
-          </div>
-
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {materials.map((material) => (
-              <li key={material.slug} className="bg-card p-6 transition-colors hover:bg-secondary">
-                <p className="label-mono text-muted-foreground">{material.family}</p>
-                <p className="mt-3 font-display text-2xl font-bold tracking-tight">
-                  {material.name}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {material.fullName}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-secondary">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-20 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-          <div className="overflow-hidden rounded-xl border border-border">
-            <img
-              src="/images/granulados-cores.jpg"
-              alt="Fileiras de grânulos plásticos em diferentes cores sobre uma superfície neutra"
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-          </div>
+      <section id="empresa" className="section-dark relative overflow-hidden">
+        <div className="section-number">01 — A EMPRESA</div>
+        <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
           <div>
-            <p className="label-mono text-granule-deep">Como trabalhamos</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              Especificação antes do preço
-            </h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">
-              Antes de cotar, a gente entende a peça, o processo e a exigência. Assim você recebe
-              o grau certo, com amostra e laudo, em vez de uma lista de resinas genéricas.
+            <p className="eyebrow eyebrow-green">ENGENHARIA DE MATERIAIS</p>
+            <h2 className="section-title mt-6">Experiência e tecnologia em <em>transformação</em> de polímeros.</h2>
+            <p className="mt-7 max-w-xl text-base leading-8 text-white/60">
+              Atuamos no processamento e na transformação de materiais plásticos por meio de processos de extrusão e granulação, fornecendo matéria-prima para empresas que buscam soluções em diferentes tipos de polímeros.
             </p>
-
-            <ol className="mt-10 space-y-6">
-              {steps.map((step, index) => (
-                <li key={step.title} className="flex gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-ink text-granule">
-                    <step.icon className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="font-display text-base font-semibold">
-                      <span className="label-mono mr-2 text-muted-foreground">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      {step.title}
-                    </p>
-                    <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
-                      {step.text}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <p className="mt-5 max-w-xl text-base leading-8 text-white/60">
+              Mais do que fornecer material, queremos construir uma parceria comercial próxima, entendendo a aplicação e a necessidade de cada operação.
+            </p>
+            <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border-b border-granule/50 pb-2 pt-8 text-xs font-semibold tracking-[.12em] text-granule hover:text-white">
+              VER REFERÊNCIA DE LOCALIZAÇÃO <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+          <div className="industrial-image-frame">
+            <img src="/images/hero-granulados.jpg" alt="Detalhe de materiais granulados em ambiente industrial" loading="lazy" />
+            <div className="image-frame-caption"><span>MT / PROCESS</span><span>POLYMER TRANSFORMATION</span></div>
+            <div className="image-frame-stamp"><Factory /><span>PROCESSO<br />INDUSTRIAL</span></div>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20">
-          <p className="label-mono text-granule-deep">Informações gerais</p>
-          <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-            O que você precisa saber antes de pedir
-          </h2>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {info.map((item) => (
-              <div key={item.title} className="rounded-xl border border-border bg-card p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-md bg-ink text-granule">
-                  <item.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 font-display text-base font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-              </div>
+      <section id="processo" className="section-process relative overflow-hidden">
+        <div className="process-backdrop" aria-hidden="true" />
+        <div className="section-number">02 — PROCESSO</div>
+        <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
+          <div className="max-w-3xl">
+            <p className="eyebrow eyebrow-green">DO MATERIAL AO GRÂNULO</p>
+            <h2 className="section-title mt-6">Da transformação ao grânulo. <em>Tecnologia</em> em cada etapa.</h2>
+            <p className="mt-6 max-w-xl text-base leading-8 text-white/60">Uma sequência de etapas industriais que prepara, transforma e dá nova forma ao material plástico.</p>
+          </div>
+          <div className="process-track mt-16 grid gap-0 md:grid-cols-4">
+            {processSteps.map((step) => (
+              <article key={step.number} className="process-step">
+                <span className="process-step-number">{step.number}</span>
+                <span className="process-step-dot" />
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="bg-background">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20">
-          <div className="grain-field rounded-2xl border border-border bg-card px-6 py-14 text-center sm:px-12">
-            <p className="label-mono text-granule-deep">Contato</p>
-            <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-              Manda a aplicação que a gente devolve a especificação
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Fale com a equipe no WhatsApp e receba ficha técnica, disponibilidade de lote e prazo
-              de entrega.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button asChild variant="granule" size="lg">
-                <a href={whatsappLink()} target="_blank" rel="noreferrer">
-                  <MessageCircle />
-                  Falar no WhatsApp
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link to="/contato">Enviar formulário</Link>
-              </Button>
-            </div>
+          <div className="process-visual mt-20">
+            <div className="process-visual-glow" />
+            <div className="process-visual-copy"><span className="eyebrow eyebrow-green">CONTROLE E TRANSFORMAÇÃO</span><p>O caminho do polímero<br /><em>em uma nova forma.</em></p></div>
+            <div className="process-pellets" aria-hidden="true">{Array.from({length: 48}, (_, i) => <i key={i} style={{"--i": i} as React.CSSProperties} />)}</div>
+            <div className="process-visual-code">MATERIAL / EXTRUSÃO / GRANULAÇÃO</div>
           </div>
         </div>
       </section>
-    </>
+
+      <section id="materiais" className="section-materials relative overflow-hidden">
+        <div className="section-number">03 — PORTFÓLIO</div>
+        <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <div className="max-w-3xl">
+              <p className="eyebrow eyebrow-green">MATÉRIA-PRIMA PARA A INDÚSTRIA</p>
+              <h2 className="section-title mt-6">Matéria-prima para <em>diferentes aplicações</em> industriais.</h2>
+            </div>
+            <p className="max-w-sm text-sm leading-7 text-white/55">Conheça algumas famílias de polímeros e consulte a disponibilidade, especificação e valor por quilo.</p>
+          </div>
+          <div className="materials-showcase mt-16">
+            <div className="materials-photo"><img src="/images/granulados-cores.jpg" alt="Grânulos plásticos em diferentes cores e texturas" loading="lazy" /><div className="materials-photo-label">POLYMER / GRANULES</div></div>
+            <div className="materials-grid">
+              {materials.map((material, index) => (
+                <article key={material.slug} className="material-tile">
+                  <span className="material-tile-index">0{index + 1} / MATERIAL</span>
+                  <h3>{material.name}</h3>
+                  <p className="material-full-name">{material.fullName}</p>
+                  <p className="material-summary">{material.summary}</p>
+                  <a href={whatsappLink(`Olá! Gostaria de consultar a disponibilidade e o valor por kg do material ${material.name}.`)} className="material-link">CONSULTAR DISPONIBILIDADE <ArrowUpRight /></a>
+                </article>
+              ))}
+            </div>
+          </div>
+          <p className="mt-8 text-xs tracking-wide text-white/40">A disponibilidade dos materiais é confirmada mediante consulta.</p>
+        </div>
+      </section>
+
+      <section className="section-quality relative overflow-hidden">
+        <div className="quality-image" aria-hidden="true" />
+        <div className="mx-auto grid min-h-[640px] max-w-[1440px] items-center gap-12 px-5 py-24 md:px-10 lg:grid-cols-[1fr_.8fr]">
+          <div className="relative z-10 max-w-2xl">
+            <p className="eyebrow eyebrow-green">ATENÇÃO A CADA MATERIAL</p>
+            <h2 className="section-title mt-6">Qualidade que começa na <em>matéria-prima.</em></h2>
+            <p className="mt-7 max-w-xl text-base leading-8 text-white/65">Cada material possui características próprias e aplicações específicas. Nosso objetivo é oferecer materiais granulados para atender às necessidades de transformação da indústria.</p>
+          </div>
+          <div className="quality-points">
+            <div><ShieldCheck /><span><b>Características específicas</b><small>Cada polímero possui propriedades e usos próprios.</small></span></div>
+            <div><Layers3 /><span><b>Consulta por aplicação</b><small>Converse com a equipe sobre o processo e a peça.</small></span></div>
+            <div><Recycle /><span><b>Opções de materiais</b><small>Consulte as categorias e a disponibilidade atual.</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="aplicacoes" className="section-dark">
+        <div className="section-number">04 — APLICAÇÕES</div>
+        <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
+          <div className="max-w-3xl">
+            <p className="eyebrow eyebrow-green">PARCERIA COM A INDÚSTRIA</p>
+            <h2 className="section-title mt-6">Soluções para quem transforma plástico em <em>novos produtos.</em></h2>
+          </div>
+          <div className="applications-grid mt-14">
+            {applications.map((item, i) => <div className="application-item" key={item}><span>0{i+1}</span><p>{item}</p><ArrowUpRight /></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-supply">
+        <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-[.9fr_1.1fr]">
+          <div>
+            <p className="eyebrow eyebrow-green">FORNECIMENTO E COMERCIALIZAÇÃO</p>
+            <h2 className="section-title mt-6">Seu próximo fornecimento começa com uma <em>conversa.</em></h2>
+            <p className="mt-6 max-w-lg text-base leading-8 text-white/60">Os materiais são comercializados por quilo. Entre em contato para alinhar o material, a quantidade e as condições comerciais.</p>
+            <Button asChild variant="granule" size="lg" className="mt-9 min-h-14 px-7"><a href={whatsappLink("Olá! Quero consultar valores por kg e disponibilidade de materiais granulados.")}>CONSULTAR VALORES E DISPONIBILIDADE <ArrowUpRight /></a></Button>
+          </div>
+          <ol className="supply-list">
+            {["Você informa qual material procura","A equipe consulta a disponibilidade","São alinhadas as quantidades e condições","Você recebe uma cotação","Após a negociação, combinamos o fornecimento"].map((step, i) => <li key={step}><span>0{i+1}</span><p>{step}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-cta">
+        <div className="cta-pellet-field" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-[1100px] px-5 py-28 text-center md:py-40">
+          <p className="eyebrow eyebrow-green justify-center">VAMOS CONVERSAR?</p>
+          <h2 className="cta-title mt-7">Precisando de matéria-prima para sua <em>produção?</em></h2>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-white/65">Fale com nossa equipe, consulte os materiais disponíveis e solicite uma cotação.</p>
+          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild variant="granule" size="lg" className="min-h-14 px-8"><a href={whatsappLink("Olá! Gostaria de falar com um especialista e solicitar uma cotação.")}>FALAR COM UM ESPECIALISTA <ArrowUpRight /></a></Button>
+            <Button asChild variant="outlineInk" size="lg" className="min-h-14 px-8"><a href="#materiais">CONSULTAR MATERIAIS <ArrowDown /></a></Button>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" className="section-dark">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-[1fr_.8fr]">
+          <div>
+            <p className="eyebrow eyebrow-green">CONTATO E LOCALIZAÇÃO</p>
+            <h2 className="section-title mt-6">Vamos conversar sobre sua <em>necessidade?</em></h2>
+            <p className="mt-6 max-w-lg text-base leading-8 text-white/60">Conte qual material procura e a quantidade desejada. Nossa equipe poderá orientar a consulta de disponibilidade e cotação.</p>
+            <div className="mt-10 space-y-5 text-sm text-white/65">
+              {site.phone && <p>Telefone: {site.phone}</p>}
+              {site.email && <p>E-mail: {site.email}</p>}
+              <p>{site.address || "Endereço: informação a confirmar"}{site.city ? ` · ${site.city}` : ""}</p>
+            </div>
+            <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-granule">ABRIR LOCALIZAÇÃO NO GOOGLE MAPS <ArrowUpRight /></a>
+          </div>
+          <div className="contact-panel">
+            <Sparkles className="h-6 w-6 text-granule" />
+            <h3>Solicite uma cotação</h3>
+            <p>Informe o material e a quantidade para iniciar o atendimento.</p>
+            <Button asChild variant="granule" size="lg" className="mt-7 w-full min-h-14"><Link to="/contato">PREENCHER SOLICITAÇÃO <ArrowRight /></Link></Button>
+            <a href={whatsappLink()} className="mt-5 block text-center text-xs tracking-widest text-white/55 hover:text-granule">OU CONVERSAR DIRETAMENTE PELO WHATSAPP</a>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
