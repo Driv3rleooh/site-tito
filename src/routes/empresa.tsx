@@ -7,8 +7,8 @@ import { site, whatsappLink } from "@/lib/site";
 export const Route = createFileRoute("/empresa")({
   head: () => ({
     meta: [
-      { title: "Empresa | MT Polímeros" },
-      { name: "description", content: "Conheça a atuação da MT Polímeros no processamento, extrusão e granulação de materiais plásticos." },
+      { title: "Empresa | JCG Group Polímeros" },
+      { name: "description", content: "Conheça a atuação da JCG Group Polímeros no processamento, extrusão e granulação de materiais plásticos." },
     ],
   }),
   component: Empresa,
