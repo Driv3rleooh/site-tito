@@ -8,9 +8,11 @@ import { cn } from "@/lib/utils";
 
 function BrandMark() {
   return (
-    <span className="brand-mark" aria-hidden="true">
-      <span /><span /><span /><span /><span /><span /><span /><span /><span />
-    </span>
+    <img
+      src="/images/jcg-group-logo.svg"
+      alt="JCG Group Polímeros"
+      className="h-12 w-12 shrink-0 rounded-full object-contain md:h-14 md:w-14"
+    />
   );
 }
 
